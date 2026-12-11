@@ -47,14 +47,17 @@ const startTrial = document.querySelector('#start-trial');
 play.addEventListener('click', () => {
     play.disabled = true;
     status.textContent = 'Loading the arena…';
+    const arenaReady = new Promise(resolve => {
+        window.addEventListener('combat-arena-ready', resolve, { once: true });
+    });
     const script = document.createElement('script');
-    script.src = './Build/98840eefca15c8b4f6ef4a15eb902702.loader.js';
+    script.src = './Build/d3187f3ad452573294b361a3117a1d3d.loader.js';
     script.onerror = () => { status.textContent = 'Could not load the game files. Reload the page to retry.'; };
     script.onload = () => {
         createUnityInstance(canvas, {
-            dataUrl: './Build/4bb694192a660a7434180786610acfc0.data.unityweb',
-            frameworkUrl: './Build/0176036a0a5187a9565a040e5385fc92.framework.js.unityweb',
-            codeUrl: './Build/8592cb4e298277ba532f5df928c8221f.wasm.unityweb',
+            dataUrl: './Build/0703641fafb15d5c4db942f1580abc6f.data.unityweb',
+            frameworkUrl: './Build/75fa39c1c5ac8c7b1e41a7ee0030cbe5.framework.js.unityweb',
+            codeUrl: './Build/836639ec27678743b116786f1a8411c0.wasm.unityweb',
             streamingAssetsUrl: './StreamingAssets',
             devicePixelRatio: 1,
             fullscreenElementID: 'game',
@@ -62,7 +65,8 @@ play.addEventListener('click', () => {
             productName: 'FPS Roguelite Combat Demo',
             productVersion: '0.1'
         }, progress => { status.textContent = 'Loading the arena… ' + Math.round(progress * 100) + '%'; })
-        .then(unity => {
+        .then(async unity => {
+            await arenaReady;
             overlay.hidden = true;
             fullscreen.disabled = false;
             startFight.disabled = false;
