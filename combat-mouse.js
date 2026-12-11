@@ -13,7 +13,7 @@
     function clearMotion() { x = 0; y = 0; }
 
     canvas.requestPointerLock = (...options) => {
-        if (!requestPointerLock || requesting || !active || !document.hasFocus() ||
+        if (window.CombatTouch?.enabled || !requestPointerLock || requesting || !active || !document.hasFocus() ||
             document.pointerLockElement === canvas) return Promise.resolve();
         try {
             requesting = true;
@@ -51,12 +51,14 @@
     window.CombatMouse = {
         setActive(enabled) {
             active = enabled;
+            window.CombatTouch?.setCombat(enabled);
             useUncapturedMotion = false;
             clearMotion();
             if (!active && document.pointerLockElement === canvas) document.exitPointerLock();
         },
         drain() {
-            const delta = [x, y];
+            const touch = window.CombatTouch?.drainLook() ?? [0, 0];
+            const delta = [x + touch[0], y + touch[1]];
             clearMotion();
             return delta;
         }
