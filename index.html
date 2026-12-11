@@ -48,13 +48,13 @@ play.addEventListener('click', () => {
     play.disabled = true;
     status.textContent = 'Loading the arena…';
     const script = document.createElement('script');
-    script.src = './Build/b683d20378b1cdc0f097d6e5a49c359e.loader.js';
+    script.src = './Build/98840eefca15c8b4f6ef4a15eb902702.loader.js';
     script.onerror = () => { status.textContent = 'Could not load the game files. Reload the page to retry.'; };
     script.onload = () => {
         createUnityInstance(canvas, {
-            dataUrl: './Build/f9bdac695686a121057f93e14c84d97c.data.unityweb',
+            dataUrl: './Build/4bb694192a660a7434180786610acfc0.data.unityweb',
             frameworkUrl: './Build/0176036a0a5187a9565a040e5385fc92.framework.js.unityweb',
-            codeUrl: './Build/59e473918b86320d61da73ee7595ffb7.wasm.unityweb',
+            codeUrl: './Build/8592cb4e298277ba532f5df928c8221f.wasm.unityweb',
             streamingAssetsUrl: './StreamingAssets',
             devicePixelRatio: 1,
             fullscreenElementID: 'game',
