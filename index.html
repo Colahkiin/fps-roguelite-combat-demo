@@ -23,7 +23,7 @@ canvas { display: block; width: 100%; height: 100%; min-height: 260px; outline: 
 <body>
 <header>
   <h1>FPS Roguelite Combat Demo</h1>
-  <p>Desktop playtest. Choose Start Infantry + Rusher for the sidearm-only fight. Click the arena if mouse look is idle. Press P to return to the menu.</p>
+  <p>Desktop playtest. Choose Start Infantry + Rusher for the sidearm-only fight. Click the arena to capture the mouse. E toggles ADS. P returns to the menu.</p>
   <button id="start-fight" disabled>Start Infantry + Rusher</button>
   <button id="fullscreen" disabled>Fullscreen</button>
 </header>
@@ -34,6 +34,7 @@ canvas { display: block; width: 100%; height: 100%; min-height: 260px; outline: 
     <p id="status" role="status"></p>
   </div>
 </main>
+<script src="./combat-mouse.js?v=2"></script>
 <script>
 const canvas = document.querySelector('#unity-canvas');
 const overlay = document.querySelector('#overlay');
@@ -41,43 +42,18 @@ const status = document.querySelector('#status');
 const play = document.querySelector('#play');
 const fullscreen = document.querySelector('#fullscreen');
 const startFight = document.querySelector('#start-fight');
-let captureWanted = false;
-let acceptMotionAt = Infinity;
-const nativePointerLock = canvas.requestPointerLock?.bind(canvas);
-canvas.requestPointerLock = (...options) => {
-    captureWanted = true;
-    if (!nativePointerLock || !document.hasFocus()) return Promise.resolve();
-    try {
-        return Promise.resolve(nativePointerLock(...options)).catch(() => {});
-    } catch {
-        return Promise.resolve();
-    }
-};
-document.addEventListener('pointerlockchange', () => {
-    acceptMotionAt = document.pointerLockElement === canvas ? performance.now() + 100 : Infinity;
-    if (document.pointerLockElement !== canvas) captureWanted = false;
-});
-canvas.addEventListener('pointerdown', event => {
-    if (event.button === 0 && captureWanted && document.pointerLockElement !== canvas)
-        canvas.requestPointerLock();
-});
-canvas.addEventListener('contextmenu', event => event.preventDefault());
-window.addEventListener('mousemove', event => {
-    if (performance.now() < acceptMotionAt) event.stopImmediatePropagation();
-}, true);
-
 
 play.addEventListener('click', () => {
     play.disabled = true;
     status.textContent = 'Loading the arena…';
     const script = document.createElement('script');
-    script.src = './Build/f42f40e1d90d69b482dcb6d811d22b83.loader.js';
+    script.src = './Build/0fe57057bb0ee384a25ce0aacae16714.loader.js';
     script.onerror = () => { status.textContent = 'Could not load the game files. Reload the page to retry.'; };
     script.onload = () => {
         createUnityInstance(canvas, {
-            dataUrl: './Build/105b53cd107c2f7a9c31f0083917c3f5.data.unityweb',
-            frameworkUrl: './Build/60817a6d90fb0bcb688a578c489f9784.framework.js.unityweb',
-            codeUrl: './Build/9967223fc133a90ba873990faf53a4b1.wasm.unityweb',
+            dataUrl: './Build/bcd6aa3169399f5f92fca9c4dd2c20fc.data.unityweb',
+            frameworkUrl: './Build/091725e7b1d12783c6896101d51438e0.framework.js.unityweb',
+            codeUrl: './Build/a95fb66a9f9625d916693a771c4aab1c.wasm.unityweb',
             streamingAssetsUrl: './StreamingAssets',
             devicePixelRatio: 1,
             fullscreenElementID: 'game',
@@ -91,8 +67,8 @@ play.addEventListener('click', () => {
             startFight.disabled = false;
             startFight.addEventListener('click', () => {
                 canvas.focus();
-                canvas.requestPointerLock();
                 unity.SendMessage('Combat Arena', 'StartBrowserMixed');
+                canvas.requestPointerLock();
             });
             fullscreen.addEventListener('click', () => unity.SetFullscreen(1));
             canvas.focus();
