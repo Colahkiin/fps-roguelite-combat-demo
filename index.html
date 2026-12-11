@@ -12,7 +12,7 @@ h1 { font-size: 1.05rem; margin: 0; }
 p { margin: 0; color: #bac6cf; }
 button { font: inherit; color: inherit; background: #263740; border: 1px solid #617683; border-radius: .3rem; padding: .4rem .65rem; }
 button:disabled { opacity: .5; }
-header button { margin-left: auto; }
+#start-fight { margin-left: auto; }
 main { min-height: 0; display: grid; position: relative; background: #1b252c; }
 canvas { display: block; width: 100%; height: 100%; min-height: 260px; outline: none; grid-area: 1/1; }
 #overlay { grid-area: 1/1; align-self: center; justify-self: center; z-index: 1; padding: 1rem; text-align: center; }
@@ -23,7 +23,8 @@ canvas { display: block; width: 100%; height: 100%; min-height: 260px; outline: 
 <body>
 <header>
   <h1>FPS Roguelite Combat Demo</h1>
-  <p>Desktop playtest. Press 2 for the sidearm-only Infantry and Rusher fight. Click the arena if mouse look is idle. Press P to return to the menu.</p>
+  <p>Desktop playtest. Choose Start Infantry + Rusher for the sidearm-only fight. Click the arena if mouse look is idle. Press P to return to the menu.</p>
+  <button id="start-fight" disabled>Start Infantry + Rusher</button>
   <button id="fullscreen" disabled>Fullscreen</button>
 </header>
 <main id="game">
@@ -39,6 +40,7 @@ const overlay = document.querySelector('#overlay');
 const status = document.querySelector('#status');
 const play = document.querySelector('#play');
 const fullscreen = document.querySelector('#fullscreen');
+const startFight = document.querySelector('#start-fight');
 let captureWanted = false;
 let acceptMotionAt = Infinity;
 const nativePointerLock = canvas.requestPointerLock?.bind(canvas);
@@ -69,14 +71,15 @@ play.addEventListener('click', () => {
     play.disabled = true;
     status.textContent = 'Loading the arena…';
     const script = document.createElement('script');
-    script.src = './Build/1a4b6df636689ed66890ade51fbfa7c7.loader.js';
+    script.src = './Build/f42f40e1d90d69b482dcb6d811d22b83.loader.js';
     script.onerror = () => { status.textContent = 'Could not load the game files. Reload the page to retry.'; };
     script.onload = () => {
         createUnityInstance(canvas, {
-            dataUrl: './Build/4dc0667abd27f636321d0d2fceab6e99.data.unityweb',
-            frameworkUrl: './Build/04693b1efbb717c814d1e24ff6ac67a9.framework.js.unityweb',
-            codeUrl: './Build/4ba1cdb03eb58acafb87f87da1beaccd.wasm.unityweb',
+            dataUrl: './Build/105b53cd107c2f7a9c31f0083917c3f5.data.unityweb',
+            frameworkUrl: './Build/60817a6d90fb0bcb688a578c489f9784.framework.js.unityweb',
+            codeUrl: './Build/9967223fc133a90ba873990faf53a4b1.wasm.unityweb',
             streamingAssetsUrl: './StreamingAssets',
+            devicePixelRatio: 1,
             fullscreenElementID: 'game',
             companyName: 'FPS Roguelite',
             productName: 'FPS Roguelite Combat Demo',
@@ -85,6 +88,12 @@ play.addEventListener('click', () => {
         .then(unity => {
             overlay.hidden = true;
             fullscreen.disabled = false;
+            startFight.disabled = false;
+            startFight.addEventListener('click', () => {
+                canvas.focus();
+                canvas.requestPointerLock();
+                unity.SendMessage('Combat Arena', 'StartBrowserMixed');
+            });
             fullscreen.addEventListener('click', () => unity.SetFullscreen(1));
             canvas.focus();
         })
