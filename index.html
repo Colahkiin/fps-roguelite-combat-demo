@@ -25,14 +25,14 @@ canvas { display: block; width: 100%; height: 100%; min-height: 260px; outline: 
 .touch-device canvas { min-height: 0; touch-action: none; }
 .touch-device #touch-controls { position: absolute; display: block; inset: 0; pointer-events: none; z-index: 2; }
 .touch-device #touch-controls button, #touch-stick { pointer-events: auto; touch-action: none; user-select: none; }
-#touch-stick { position: absolute; bottom: 8%; left: 3%; width: 100px; height: 100px; border: 2px solid #97b8c9ae;
+#touch-stick { position: absolute; bottom: 21%; left: 3%; width: 100px; height: 100px; border: 2px solid #97b8c9ae;
     border-radius: 50%; display: grid; place-items: center; background: #10243282; }
 #touch-stick span { display: block; height: 36px; width: 36px; border: 1px solid #a6d0dc; border-radius: 50%;
     background: #5b899abf; pointer-events: none; }
 #touch-controls button { min-width: 58px; min-height: 44px; padding: 4px; font-size: 12px;
     border-color: #a1bfcdac; background: #102432c9; }
 #touch-controls button:active { background: #456d83; }
-#touch-combat { position: absolute; bottom: 8%; right: 3%; display: grid; grid-template-columns: repeat(2, 70px); gap: 5px; }
+#touch-combat { position: absolute; bottom: 21%; right: 3%; display: grid; grid-template-columns: repeat(3, 62px); gap: 5px; }
 #touch-combat .fire { background: #78433add; }
 #touch-menu { position: absolute; inset: auto 3% 2%; display: flex; justify-content: space-between; }
 #touch-menu div { display: flex; gap: 4px; }
@@ -44,7 +44,7 @@ canvas { display: block; width: 100%; height: 100%; min-height: 260px; outline: 
 }
 @media (max-height: 380px) and (orientation: landscape) {
     #touch-stick { width: 82px; height: 82px; }
-    #touch-combat { grid-template-columns: repeat(2, 58px); gap: 3px; }
+    #touch-combat { grid-template-columns: repeat(3, 58px); gap: 3px; }
     #touch-controls button { min-height: 40px; }
 }
 </style>
