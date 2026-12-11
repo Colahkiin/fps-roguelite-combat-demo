@@ -5,6 +5,7 @@
     const requestPointerLock = canvas.requestPointerLock?.bind(canvas);
     let active = false;
     let requesting = false;
+    let useUncapturedMotion = false;
     let readyAt = Infinity;
     let x = 0;
     let y = 0;
@@ -24,18 +25,25 @@
     };
 
     document.addEventListener('pointerlockchange', () => {
+        useUncapturedMotion = false;
         clearMotion();
         readyAt = document.pointerLockElement === canvas ? performance.now() + 75 : Infinity;
     });
 
-    window.addEventListener('blur', clearMotion);
+    window.addEventListener('blur', () => {
+        useUncapturedMotion = false;
+        clearMotion();
+    });
     canvas.addEventListener('pointerdown', event => {
-        if (active && event.button === 0 && document.pointerLockElement !== canvas)
-            canvas.requestPointerLock();
+        if (!active || event.button !== 0 || document.pointerLockElement === canvas) return;
+        useUncapturedMotion = true;
+        canvas.requestPointerLock();
     });
     canvas.addEventListener('contextmenu', event => event.preventDefault());
     window.addEventListener('mousemove', event => {
-        if (!active || document.pointerLockElement !== canvas || performance.now() < readyAt) return;
+        if (!active) return;
+        const locked = document.pointerLockElement === canvas;
+        if (locked ? performance.now() < readyAt : !useUncapturedMotion || event.target !== canvas) return;
         x += event.movementX;
         y -= event.movementY;
     }, true);
@@ -43,6 +51,7 @@
     window.CombatMouse = {
         setActive(enabled) {
             active = enabled;
+            useUncapturedMotion = false;
             clearMotion();
             if (!active && document.pointerLockElement === canvas) document.exitPointerLock();
         },
