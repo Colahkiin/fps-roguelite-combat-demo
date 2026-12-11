@@ -102,13 +102,13 @@ play.addEventListener('click', () => {
         window.addEventListener('combat-arena-ready', resolve, { once: true });
     });
     const script = document.createElement('script');
-    script.src = './Build/245df6993056602303a30cfc3dc4fe1f.loader.js';
+    script.src = './Build/30f6df767121d9d939d918dbc0427db0.loader.js';
     script.onerror = () => { status.textContent = 'Could not load the game files. Reload the page to retry.'; };
     script.onload = () => {
         createUnityInstance(canvas, {
-            dataUrl: './Build/986d7629211e1c89a2ad3e2b61eab48f.data.unityweb',
-            frameworkUrl: './Build/1ce50ecbc87a65764633f1195c8a452a.framework.js.unityweb',
-            codeUrl: './Build/8f92b5a5a8b5c7b98262fc9a6c32c8dd.wasm.unityweb',
+            dataUrl: './Build/a70c1c54285fbb0307866e0f30f41121.data.unityweb',
+            frameworkUrl: './Build/1d98e6b796d245a13586fbc62b14aed0.framework.js.unityweb',
+            codeUrl: './Build/1505f04e0b09b6ebb1bd7ecf5e69f77c.wasm.unityweb',
             streamingAssetsUrl: './StreamingAssets',
             devicePixelRatio: 1,
             fullscreenElementID: 'game',
