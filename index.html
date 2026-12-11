@@ -23,7 +23,7 @@ canvas { display: block; width: 100%; height: 100%; min-height: 260px; outline: 
 <body>
 <header>
   <h1>FPS Roguelite Combat Demo</h1>
-  <p>Desktop playtest. Use Full run for the three-stage test. D-pad and A work in game menus. Shift dashes and P opens the menu.</p>
+  <p>Desktop playtest. Full run opens the three-stage test. Use Settings for ADS and damage numbers. D-pad and A work in menus.</p>
   <button id="start-fight" disabled>Start Infantry + Rusher</button>
   <button id="start-trial" disabled>Full run</button>
   <button id="fullscreen" disabled>Fullscreen</button>
@@ -49,13 +49,13 @@ play.addEventListener('click', () => {
     play.disabled = true;
     status.textContent = 'Loading the arena…';
     const script = document.createElement('script');
-    script.src = './Build/4935bde454eaf7bf053c92dffd1b8474.loader.js';
+    script.src = './Build/2d2d98e5bde25a5c36767995f7a5313d.loader.js';
     script.onerror = () => { status.textContent = 'Could not load the game files. Reload the page to retry.'; };
     script.onload = () => {
         createUnityInstance(canvas, {
-            dataUrl: './Build/b460aab47a9d1289282ec21adc7ab5dd.data.unityweb',
-            frameworkUrl: './Build/5de7ff2e97972033533ed7bd44c8f20d.framework.js.unityweb',
-            codeUrl: './Build/034e9f0693787d6120aedec8d33ef6ba.wasm.unityweb',
+            dataUrl: './Build/4ee79c6f2babe223205c62064ee12fb1.data.unityweb',
+            frameworkUrl: './Build/2cbc4f2b75d2fdce6185cc9a6180e24f.framework.js.unityweb',
+            codeUrl: './Build/6a2e59388c6834f8ea1d74883fc54db5.wasm.unityweb',
             streamingAssetsUrl: './StreamingAssets',
             devicePixelRatio: 1,
             fullscreenElementID: 'game',
