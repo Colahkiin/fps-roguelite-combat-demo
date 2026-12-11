@@ -12,7 +12,7 @@ h1 { font-size: 1.05rem; margin: 0; }
 p { margin: 0; color: #bac6cf; }
 button { font: inherit; color: inherit; background: #263740; border: 1px solid #617683; border-radius: .3rem; padding: .4rem .65rem; }
 button:disabled { opacity: .5; }
-#start-fight { margin-left: auto; }
+#start-trial { margin-left: auto; }
 main { min-height: 0; display: grid; position: relative; background: #1b252c; }
 canvas { display: block; width: 100%; height: 100%; min-height: 260px; outline: none; grid-area: 1/1; }
 #overlay { grid-area: 1/1; align-self: center; justify-self: center; z-index: 1; padding: 1rem; text-align: center; }
@@ -23,9 +23,8 @@ canvas { display: block; width: 100%; height: 100%; min-height: 260px; outline: 
 <body>
 <header>
   <h1>FPS Roguelite Combat Demo</h1>
-  <p>Desktop playtest. Full run opens the three-stage test. Use Settings for ADS and damage numbers. D-pad and A work in menus.</p>
+<button id="start-trial" disabled>Full run</button>
   <button id="start-fight" disabled>Start Infantry + Rusher</button>
-  <button id="start-trial" disabled>Full run</button>
   <button id="fullscreen" disabled>Fullscreen</button>
 </header>
 <main id="game">
@@ -49,13 +48,13 @@ play.addEventListener('click', () => {
     play.disabled = true;
     status.textContent = 'Loading the arena…';
     const script = document.createElement('script');
-    script.src = './Build/2d2d98e5bde25a5c36767995f7a5313d.loader.js';
+    script.src = './Build/b2b02e6b946bf8f700c1b04459868f2d.loader.js';
     script.onerror = () => { status.textContent = 'Could not load the game files. Reload the page to retry.'; };
     script.onload = () => {
         createUnityInstance(canvas, {
-            dataUrl: './Build/4ee79c6f2babe223205c62064ee12fb1.data.unityweb',
+            dataUrl: './Build/973a77bc872f8744946a15ebbe61996f.data.unityweb',
             frameworkUrl: './Build/2cbc4f2b75d2fdce6185cc9a6180e24f.framework.js.unityweb',
-            codeUrl: './Build/6a2e59388c6834f8ea1d74883fc54db5.wasm.unityweb',
+            codeUrl: './Build/740f6c522d0c45d22da53a43b06b8732.wasm.unityweb',
             streamingAssetsUrl: './StreamingAssets',
             devicePixelRatio: 1,
             fullscreenElementID: 'game',
