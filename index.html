@@ -6,21 +6,18 @@
 <title>FPS Roguelite Combat Demo</title>
 <style>
 :root { color-scheme: dark; font: 16px system-ui, sans-serif; background: #12181d; color: #eff2f4; }
-body { margin: 0; height: 100dvh; overflow: hidden; display: grid; grid-template-rows: auto minmax(0, 1fr); }
-header { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1.25rem; padding: .7rem 1rem; }
+body { margin: 0; height: 100dvh; overflow: hidden; display: grid; grid-template-rows: minmax(0, 1fr); }
 h1 { font-size: 1.05rem; margin: 0; }
 p { margin: 0; color: #bac6cf; }
 button { font: inherit; color: inherit; background: #263740; border: 1px solid #617683; border-radius: .3rem; padding: .4rem .65rem; }
 button:disabled { opacity: .5; }
-#start-trial { margin-left: auto; }
 main { min-height: 0; display: grid; position: relative; background: #1b252c; }
-canvas { display: block; width: 100%; height: 100%; min-height: 260px; outline: none; grid-area: 1/1; }
+canvas { display: block; width: 100%; height: 100%; min-height: 0; outline: none; grid-area: 1/1; }
 #overlay { grid-area: 1/1; align-self: center; justify-self: center; z-index: 1; padding: 1rem; text-align: center; }
 #overlay p { margin-top: .65rem; }
 [hidden] { display: none !important; }
 #touch-controls { display: none; }
 .touch-device { display: block; overscroll-behavior: none; touch-action: none; }
-.touch-device header { display: none; }
 .touch-device main { height: 100dvh; width: 100dvw; overflow: hidden; touch-action: none; }
 .touch-device canvas { min-height: 0; touch-action: none; }
 .touch-device #touch-controls { position: absolute; display: block; inset: 0; pointer-events: none; z-index: 2; }
@@ -47,16 +44,37 @@ canvas { display: block; width: 100%; height: 100%; min-height: 260px; outline: 
     #touch-combat { grid-template-columns: repeat(3, 58px); gap: 3px; }
     #touch-controls button { min-height: 40px; }
 }
+main {background:#09091a;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+#overlay {
+  align-self:stretch;justify-self:stretch;position:relative;isolation:isolate;
+  overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:radial-gradient(ellipse at 50% 80%,#592053 0%,#221337 38%,#09091a 75%);
+}
+#overlay[hidden]{display:none}
+#overlay:before {content:'';position:absolute;inset:62% -60% -80%;z-index:-1;
+  background: linear-gradient(90deg,#b480f744 1px,transparent 1px),linear-gradient(#ec62b34d 1px,transparent 1px);
+  background-size:5rem 2.75rem;transform-origin:top;transform:perspective(260px) rotateX(63deg);
+  border-top:2px solid #ff4299;box-shadow:0 -1rem 4rem #f35bad44;}
+#overlay h1 {font:bold italic clamp(2rem,8vw,7rem)/1 Arial,sans-serif;letter-spacing:-.055em;
+  color:#fff2de;text-shadow:-.04em .05em #bd2067,-.065em .08em #370a35;margin-bottom:clamp(1.6rem,9vh,6rem)}
+#play {background:#63e9df;color:#0d1026;min-width:14rem;padding:.95rem 2rem;
+  text-transform:uppercase;letter-spacing:.12em;border:none;border-radius:0;font-weight:800;
+  cursor:pointer;clip-path:polygon(6% 0,100% 0,100% 75%,94% 100%,0 100%,0 25%);}
+#play:hover,#play:focus-visible{background:#fff2de}
+#overlay p{color:#eae8ff;min-height:1.5em;font-size:.95rem;max-width:36rem}
+progress {width:min(26rem,76%);height:.5rem;accent-color:#63e9df}
+#touch-controls button {border-radius:6px;background:#10112bd9;border-color:#93a6cf}
+#touch-combat .fire {background:#892048df;border-color:#ff699e}
+#touch-controls button:active {background:#265d71}
 </style>
 </head>
 <body>
-<header>
-  <h1>FPS Roguelite Combat Demo</h1>
-</header>
 <main id="game">
   <canvas id="unity-canvas" tabindex="0" aria-label="FPS combat demo"></canvas>
   <div id="overlay">
-    <button id="play">Load demo</button>
+    <h1>FPS ROGUELITE</h1>
+    <button id="play">Launch demo</button>
+    <progress id="load" max="1" value="0" aria-label="Game loading" hidden></progress>
     <p id="status" role="status"></p>
   </div>
   <div id="touch-controls" hidden>
@@ -87,36 +105,51 @@ const overlay = document.querySelector('#overlay');
 const status = document.querySelector('#status');
 const play = document.querySelector('#play');
 
+const meter = document.querySelector('#load');
+function failed(message) {
+    status.textContent = message;
+    meter.hidden = true;
+    play.textContent = 'Retry';
+    play.disabled = play.hidden = false;
+    play.onclick = () => location.reload();
+}
 play.addEventListener('click', () => {
+    play.hidden = true;
+    meter.hidden = false;
     play.disabled = true;
     status.textContent = 'Loading the arena…';
     const arenaReady = new Promise(resolve => {
         window.addEventListener('combat-arena-ready', resolve, { once: true });
     });
     const script = document.createElement('script');
-    script.src = './Build/2855cc304e9c9b626b77d074233accd3.loader.js';
-    script.onerror = () => { status.textContent = 'Could not load the game files. Reload the page to retry.'; };
+    script.src = './Build/e79aa5979c043ea026b6976650e7c810.loader.js';
+    script.onerror = () => failed('Game files unavailable. Check your connection.');
     script.onload = () => {
-        createUnityInstance(canvas, {
-            dataUrl: './Build/ef8e7be14c44430bf80a84cbafc90949.data.unityweb',
-            frameworkUrl: './Build/923b516230c109a2c00aba02a8fe89b4.framework.js.unityweb',
-            codeUrl: './Build/a5cc113396e6962e56f8dc4aaa6f8f23.wasm.unityweb',
+        Promise.resolve().then(() => createUnityInstance(canvas, {
+            dataUrl: './Build/d74b71fc58da291f865864a7ba2f4887.data.unityweb',
+            frameworkUrl: './Build/72033a15525b0cbb58ccf06aeecc3789.framework.js.unityweb',
+            codeUrl: './Build/50c68c9b5fa0d81e0fdbd12d107bd452.wasm.unityweb',
             streamingAssetsUrl: './StreamingAssets',
+            autoSyncPersistentDataPath: true,
             devicePixelRatio: 1,
             fullscreenElementID: 'game',
             companyName: 'FPS Roguelite',
             productName: 'FPS Roguelite Combat Demo',
             productVersion: '0.1'
-        }, progress => { status.textContent = 'Loading the arena… ' + Math.round(progress * 100) + '%'; })
+        }, progress => {
+            meter.value = progress;
+            status.textContent = progress >= 1 ? 'Starting the game…' : 'Loading  ' + Math.round(progress * 100) + '%';
+        }))
         .then(async () => {
-            await arenaReady;
+            await Promise.race([arenaReady, new Promise((_,reject) =>
+                setTimeout(() => reject(new Error('Arena startup timeout')),45000))]);
             overlay.hidden = true;
             canvas.focus();
         })
-        .catch(error => { status.textContent = 'The game could not start. ' + error; });
+        .catch(error => { console.error(error); failed('Startup failed. Check that WebGL is enabled and try again.'); });
     };
     document.head.appendChild(script);
-});
+}, { once: true });
 </script>
 </body>
 </html>

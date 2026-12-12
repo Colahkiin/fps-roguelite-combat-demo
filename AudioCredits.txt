@@ -1,0 +1,29 @@
+FPS Roguelite   /   Sound credits
+
+Music and recordings from OpenGameArt, listed by the creators under CC0.
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Music
+Menu       Cybershaman, Ruskerdax
+https://opengameart.org/content/cybershaman
+Combat     Cyber Runner Music, Ansimuz (Luis Zuno)
+https://opengameart.org/content/cyber-runner-music
+Finale     Silver Bullet, Vitalezzz
+https://opengameart.org/content/silver-bullet
+Range      Pondering the Cosmos, Ruskerdax
+https://opengameart.org/content/pondering-the-cosmos
+
+Effects
+Gunshots, kurt
+https://opengameart.org/content/gunshots
+Gun Reload Sound Effects and Metal Impact Sounds, Brian MacIntosh
+https://opengameart.org/content/gun-reload-sound-effects
+https://opengameart.org/content/metal-impact-sounds
+Gun reload sounds, SpringySpringo
+https://opengameart.org/content/gun-reload-sounds
+Mechanical Explosion, Spring Spring
+https://opengameart.org/content/mechanical-explosion
+Metal footsteps on concrete, Thimras
+https://opengameart.org/content/metal-footsteps-on-concrete
+
+The game uses loop edits, EQ and loudness adjustments, and layers cut, pitch-shifted and filtered sounds with original game effects.
